@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d20">
+<title>Dhriti, this is for you ♡</title>
+
+<style>
+:root{
+  --pink:#ff6f9f;
+  --rose:#ffb4cb;
+  --ink:#2b1724
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  padding:26px 16px;
+  display:grid;
+  place-items:center;
+  overflow-x:hidden;
+  font-family:Georgia,"Times New Roman",serif;
+  color:#fff7fa;
+  background:
+    radial-gradient(ellipse at 15% 10%,#54233f 0,transparent 35%),
+    radial-gradient(ellipse at 90% 85%,#40204d 0,transparent 38%),
+    #170d20
+}
+
+.sparkles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden
+}
+
+.sparkles span{
+  position:absolute;
+  bottom:-30px;
+  color:#ff9fbd;
+  opacity:0;
+  animation:float 12s linear infinite
+}
+
+.sparkles span:nth-child(1){left:8%;animation-delay:0s;font-size:19px}
+.sparkles span:nth-child(2){left:23%;animation-delay:3s;font-size:13px}
+.sparkles span:nth-child(3){left:43%;animation-delay:6s;font-size:23px}
+.sparkles span:nth-child(4){left:68%;animation-delay:1s;font-size:16px}
+.sparkles span:nth-child(5){left:88%;animation-delay:8s;font-size:20px}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  12%{opacity:.65}
+  85%{opacity:.55}
+  100%{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+
+.wrap{
+  width:min(100%,720px);
+  position:relative;
+  z-index:1
+}
+
+.intro{
+  text-align:center;
+  margin:0 auto 18px
+}
+
+.kicker{
+  font:700 11px system-ui,sans-serif;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:#ffabc6
+}
+
+h1{
+  font-size:clamp(35px,8vw,58px);
+  line-height:1.06;
+  font-weight:500;
+  margin:12px 0 8px
+}
+
+h1 em{
+  font-style:italic;
+  color:#ff9fbd
+}
+
+.sub{
+  font:14px/1.6 system-ui,sans-serif;
+  color:#d8b8c8
+}
+
+.envelope{
+  width:100%;
+  border:1px solid #75415a;
+  border-radius:25px;
+  padding:clamp(22px,5vw,46px);
+  background:linear-gradient(145deg,rgba(76,35,58,.94),rgba(39,23,47,.97));
+  box-shadow:0 24px 80px #0006,inset 0 1px #ffffff16
+}
+
+.seal{
+  width:58px;
+  height:58px;
+  margin:-2px auto 18px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#ff9fbd,#d94f82);
+  font-size:27px;
+  box-shadow:0 7px 24px #e75a8a55
+}
+
+.letter{
+  font-size:clamp(16px,2.6vw,18px);
+  line-height:1.85;
+  color:#f8eaf0
+}
+
+.letter p{margin:0 0 19px}
+
+.signoff{
+  text-align:right;
+  color:#ffb6ce;
+  font-style:italic;
+  margin-top:4px
+}
+
+.ask{
+  text-align:center;
+  margin-top:30px;
+  padding-top:27px;
+  border-top:1px solid #ffffff20
+}
+
+.ask .tiny{
+  font:700 10px system-ui,sans-serif;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#ffabc6
+}
+
+.ask h2{
+  font-size:clamp(29px,6.8vw,43px);
+  font-weight:500;
+  line-height:1.15;
+  margin:12px 0 23px
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center
+}
+
+button{
+  border:0;
+  border-radius:999px;
+  padding:15px 24px;
+  cursor:pointer;
+  font:700 14px system-ui,sans-serif;
+  transition:transform .18s,filter .18s,box-shadow .18s
+}
+
+button:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.07)
+}
+
+button:focus-visible{
+  outline:3px solid white;
+  outline-offset:4px
+}
+
+.yes{
+  color:#4a1930;
+  background:linear-gradient(135deg,#ffd0df,#ff82a9);
+  box-shadow:0 8px 28px #ff6f9f4d;
+  position:relative;
+  overflow:hidden
+}
+
+.yes:after{
+  content:"";
+  position:absolute;
+  top:-60%;
+  left:-45%;
+  width:30%;
+  height:220%;
+  background:#ffffff66;
+  transform:rotate(25deg);
+  transition:left .55s
+}
+
+.yes:hover:after{left:130%}
+
+.time{
+  color:#f9e7ef;
+  background:#ffffff12;
+  border:1px solid #ffffff2c
+}
+
+#reply{
+  display:none;
+  margin:22px auto 0;
+  max-width:490px;
+  padding:17px 19px;
+  border-radius:17px;
+  background:#ffffff12;
+  border:1px solid #ffffff25;
+  font:15px/1.65 system-ui,sans-serif;
+  color:#ffeaf1;
+  animation:reply-in .35s ease-out
+}
+
+@keyframes reply-in{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.foot{
+  text-align:center;
+  margin:20px 0 0;
+  color:#bd9aaa;
+  font:11px system-ui,sans-serif
+}
+
+/* Falling emoji rain */
+
+#heart-rain{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:5
+}
+
+/* Tap reactions */
+
+.tap-heart{
+  position:fixed;
+  z-index:6;
+  pointer-events:none;
+  font-size:22px;
+  animation:pop-heart 1.15s ease-out forwards;
+  filter:drop-shadow(0 3px 8px #ff6f9f88)
+}
+
+@keyframes pop-heart{
+  0%{opacity:0;transform:translate(-50%,-40%) scale(.45)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-145px) scale(1.5) rotate(18deg)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation:none!important;
+    transition:none!important
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="heart-rain" aria-hidden="true"></canvas>
+
+<div class="sparkles" aria-hidden="true">
+  <span>♡</span>
+  <span>✦</span>
+  <span>♡</span>
+  <span>✧</span>
+  <span>♡</span>
+</div>
+
+<main class="wrap">
+
+<header class="intro">
+  <div class="kicker">A little courage, a lot of feelings</div>
+  <h1>Dhriti, this is <em>for you.</em> ♡</h1>
+  <div class="sub">Take a breath, get comfy, and read this when you have a moment.</div>
+</header>
+
+<article class="envelope">
+
+<div class="seal">♡</div>
+
+<section class="letter">
+
+<p>I love you. And I mean that in every possible way. I love your mentality, your humour, the way you think, the way you talk, and even how much you seem to hate me sometimes 😭. I love how you can annoy me and make my entire day at the same time. I love all the little things about you, including the things you probably don't even realise I notice.</p>
+
+<p>You're genuinely one of my favourite people, and somewhere along the way, talking to you became one of the best parts of my day. I don't think I could ever get tired of hearing about your day, listening to your random thoughts, or arguing with you over the most ridiculously stupid things.</p>
+
+<p>I want more of this. More conversations, more laughs, more stupid arguments, more memories, and all the little ordinary moments in between. I want to be there for the good days, the bad days, and everything that comes with them.</p>
+
+<p>And yes, I still stand by the fact that you're probably the only person who could kill me and I'd somehow apologise for being in the way.</p>
+
+<p>I don't know exactly what the future looks like, but I know I'd really, really like to experience it with you.</p>
+
+<p>So, I guess what I'm trying to ask is...</p>
+
+<div class="signoff">— someone who really, really likes you ♡</div>
+
+</section>
+
+<section class="ask">
+
+<div class="tiny">Okay, here's the big question</div>
+
+<h2>Dhriti, will you be my girl? 💗</h2>
+
+<div class="actions">
+  <button class="yes" onclick="reply('yes')">YES! ♡</button>
+  <button class="time" onclick="reply('time')">I need a little time</button>
+</div>
+
+<div id="reply" role="status" aria-live="polite"></div>
+
+</section>
+
+</article>
+
+<div class="foot">
+Whatever your answer, thank you for reading this. ♡
+</div>
+
+</main>
+
+<script>
+
+/* Continuous falling cats, octopuses, goldfish and hearts */
+
+(() => {
+
+  const canvas = document.getElementById('heart-rain');
+  const ctx = canvas.getContext('2d');
+
+  let w = 0;
+  let h = 0;
+  let emojis = [];
+  let last = 0;
+
+  const reduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  const symbols = [
+    '🐱','🐙','🐠','♥','♡',
+    '💗','🐱','🐙','🐠','✨'
+  ];
+
+  function resize(){
+
+    const dpr = Math.min(window.devicePixelRatio || 1,2);
+
+    w = window.innerWidth;
+    h = window.innerHeight;
+
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function addEmoji(){
+
+    const symbol = symbols[
+      Math.floor(Math.random() * symbols.length)
+    ];
+
+    emojis.push({
+
+      x:Math.random() * w,
+      y:-40,
+
+      size:17 + Math.random() * 19,
+
+      speed:0.7 + Math.random() * 1.6,
+
+      drift:(Math.random() - 0.5) * 0.7,
+
+      spin:(Math.random() - 0.5) * 0.025,
+
+      angle:Math.random() * 6.28,
+
+      alpha:0.75 + Math.random() * 0.25,
+
+      char:symbol
+
+    });
+  }
+
+  function draw(t){
+
+    ctx.clearRect(0,0,w,h);
+
+    if(!reduced && !document.hidden && t - last > 220){
+      addEmoji();
+      last = t;
+    }
+
+    emojis.forEach(p => {
+
+      p.y += p.speed;
+      p.x += p.drift;
+      p.angle += p.spin;
+
+      ctx.save();
+
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.angle);
+
+      ctx.globalAlpha = p.alpha;
+
+      ctx.font = `${p.size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.fillText(p.char,0,0);
+
+      ctx.restore();
+
+    });
+
+    emojis = emojis.filter(p => p.y < h + 50);
+
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+
+  window.addEventListener('resize',resize);
+
+  requestAnimationFrame(draw);
+
+})();
+
+
+/* Little emoji bursts */
+
+function heartBurst(x,y,count=12){
+
+  const symbols = ['♥','♡','💗','🐱','🐙','🐠','✨'];
+
+  for(let i=0;i<count;i++){
+
+    const el = document.createElement('span');
+
+    el.className = 'tap-heart';
+
+    el.textContent = symbols[
+      Math.floor(Math.random() * symbols.length)
+    ];
+
+    el.style.left = (x + (Math.random()-0.5)*100) + 'px';
+
+    el.style.top = (y + (Math.random()-0.5)*35) + 'px';
+
+    el.style.color = [
+      '#ff7ca7',
+      '#ffd1df',
+      '#fff0f5'
+    ][i%3];
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(),1250);
+  }
+}
+
+
+/* Tap anywhere for little reactions */
+
+document.addEventListener('pointerdown',e => {
+
+  if(e.target.closest('button')) return;
+
+  heartBurst(e.clientX,e.clientY,5);
+
+});
+
+
+/* YES and TIME responses */
+
+function reply(choice){
+
+  const box = document.getElementById('reply');
+
+  box.style.display = 'block';
+
+  box.textContent = choice === 'yes'
+
+  ? 'You just made me ridiculously happy, Dhriti. I can’t wait for all the little moments and memories ahead. ❤️'
+
+  : 'Of course, Dhriti. Take all the time you need. I meant every word, and I want you to feel comfortable being honest. ♡';
+
+
+  if(choice === 'yes'){
+
+    for(let i=0;i<5;i++){
+
+      setTimeout(() => {
+
+        heartBurst(
+          window.innerWidth/2,
+          window.innerHeight*.68,
+          18
+        );
+
+      },i*180);
+
+    }
+
+  }else{
+
+    heartBurst(
+      window.innerWidth/2,
+      window.innerHeight*.68,
+      8
+    );
+
+  }
+
+  box.scrollIntoView({
+    behavior:'smooth',
+    block:'nearest'
+  });
+
+}
+
+</script>
+
+</body>
+</html>
